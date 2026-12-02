@@ -10,13 +10,13 @@ from models.plants import get_plants_needing_water
 
 def owner_list(request: HttpRequest) -> HttpResponse:
     """Страница /owners/: список владельцев."""
-    owners, _, _, _ = load_data()
+    owners, _, _, _ = load_data(request)
     return render(request, "owners/owner_list.html", {"owners": owners})
 
 
 def owner_detail(request: HttpRequest, owner_id: int) -> HttpResponse:
     """Страница /owners/<id>/: владелец и его растения."""
-    owners, _, plants, _ = load_data()
+    owners, _, plants, _ = load_data(request)
     owner = owners.filter(pk=owner_id).first()
     own_plants = []
     thirsty_ids = set()

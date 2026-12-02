@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ title_page }}{% endblock %}
+{% block content %}
+<h1>{% if object %}Изменить полив{% else %}Записать полив{% endif %}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<button type="submit" class="btn btn-primary">Сохранить</button></form>
+<a href="{% url 'waterings:list' %}">К журналу</a>
+{% endblock %}

@@ -61,11 +61,14 @@
         </div>
 
         <h2 class="h4">История поливов ({{ waterings|length }})</h2>
+        {% if user.is_authenticated and plant.created_by_id == user.id %}
+            <a href="{% url 'plants:edit' plant.id %}">Изменить растение</a>
+        {% endif %}
         <ul class="list-group">
             {% for log in waterings %}
                 <li class="list-group-item">
                     <a href="{% url 'waterings:detail' log.id %}">
-                        Полив №{{ log.id }} от {{ log.watered_on }}
+                        Полив №{{ log.id }} от {{ log.watered_on }}{% if log.is_cancelled %} (отменён){% endif %}
                     </a>
                     – {{ log.note|default:"без заметки" }}
                 </li>

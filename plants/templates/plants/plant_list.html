@@ -6,10 +6,16 @@
 
 {% block content %}
     <h1>Растения</h1>
+    {% if user.is_authenticated %}<a href="{% url 'plants:add' %}">Добавить растение</a>{% endif %}
     <p>Всего растений: {{ plants|length }}</p>
     {% for plant in plants %}
         {% include "plants/includes/plant_card.html" %}
     {% empty %}
         <p>Растения не найдены.</p>
     {% endfor %}
+    {% if is_paginated %}
+        {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">Назад</a>{% endif %}
+        Страница {{ page_obj.number }} из {{ paginator.num_pages }}
+        {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">Далее</a>{% endif %}
+    {% endif %}
 {% endblock %}

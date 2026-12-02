@@ -1,11 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}
-    Журнал поливов – IP Plants
-{% endblock %}
+{% block title %}{{ title_page }}{% endblock %}
 
 {% block content %}
     <h1>Журнал поливов</h1>
+    {% if user.is_authenticated %}<a href="{% url 'waterings:add' %}">Записать полив</a>{% endif %}
     <form method="get" class="mb-3">
         <label>Растение <input name="q" value="{{ query }}"></label>
         <label>Владелец <select name="owner"><option value="">Все</option>
@@ -24,7 +23,7 @@
         </label>
         <button type="submit" class="btn btn-primary">Показать</button>
     </form>
-    {% if error %}<p class="text-danger">{{ error }}</p>{% endif %}
+    {% if error %}<p class="text-danger">{{ error }}</p>{{ filter_form.errors }}{% endif %}
     <p>Всего записей: {{ page.paginator.count }}</p>
     <div class="table-responsive">
         <table class="table table-striped">
@@ -43,7 +42,7 @@
                     <tr>
                         <td>
                             <a href="{% url 'waterings:detail' log.id %}">
-                                Полив №{{ log.id }}
+                                Полив №{{ log.id }}{% if log.is_cancelled %} (отменён){% endif %}
                             </a>
                         </td>
                         <td>{{ log.watered_on }}</td>

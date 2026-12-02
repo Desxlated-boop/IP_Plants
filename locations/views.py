@@ -10,7 +10,7 @@ from models.plants import get_plants_needing_water
 
 def location_list(request: HttpRequest) -> HttpResponse:
     """Страница /locations/: список мест."""
-    _, locations, _, _ = load_data()
+    _, locations, _, _ = load_data(request)
     return render(
         request,
         "locations/location_list.html",
@@ -23,7 +23,7 @@ def location_detail(
     location_id: int,
 ) -> HttpResponse:
     """Страница /locations/<id>/: место и растения в нём."""
-    _, locations, plants, _ = load_data()
+    _, locations, plants, _ = load_data(request)
     location = locations.filter(pk=location_id).first()
     local_plants = []
     thirsty_ids = set()

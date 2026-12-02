@@ -12,6 +12,10 @@ __pycache__/
 # Данные (не коммитим)
 data/*.json
 data/*.sqlite
+sent_emails/
 
 # Настройки IDE
 .vscode/
+
+# Резервная копия перед обновлением модели пользователя
+db_before_custom_user.sqlite3

@@ -69,7 +69,7 @@ def watering_data(monkeypatch):
         WateringLog(2, plants[1], plants[1].last_watered),
     ]
     dataset = ([owner], [location], plants, logs)
-    monkeypatch.setattr("waterings.views.load_data", lambda: dataset)
+    monkeypatch.setattr("waterings.views.load_data", lambda request: dataset)
     return dataset
 
 
@@ -115,7 +115,9 @@ def test_watering_detail_without_optional_values(watering_data):
 
 
 def test_empty_watering_list_and_missing_record(monkeypatch):
-    monkeypatch.setattr("waterings.views.load_data", lambda: ([], [], [], []))
+    monkeypatch.setattr(
+        "waterings.views.load_data", lambda request: ([], [], [], [])
+    )
     client = make_client()
     html = client.get("/waterings/").content.decode("utf-8")
     assert "Записей пока нет." in html

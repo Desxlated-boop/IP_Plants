@@ -1,14 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}
-    {% if log %}
-        Полив №{{ log.id }} – IP Plants
-    {% else %}
-        Запись о поливе не найдена – IP Plants
-    {% endif %}
-{% endblock %}
+{% block title %}{{ title_page }}{% endblock %}
 
 {% block content %}
+{% if log and not log.is_cancelled and user.is_authenticated and log.plant.created_by_id == user.id %}
+<a href="{% url 'waterings:edit' log.id %}">Изменить полив</a>
+{% endif %}
     {% if log %}
         <div class="card plant-card mb-4">
             <div class="card-body">

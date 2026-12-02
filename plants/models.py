@@ -2,6 +2,7 @@
 from datetime import timedelta
 
 from django.core.validators import MinValueValidator
+from django.conf import settings
 from django.db import models
 from django.db import transaction
 from django.urls import reverse
@@ -9,6 +10,15 @@ from django.utils import timezone
 
 
 class PlantQuerySet(models.QuerySet):
+    def visible_to(self, user):
+        """Старые общие записи и собственная коллекция пользователя."""
+        if user.has_perm("waterings.cancel_any_watering"):
+            return self.all()
+        condition = models.Q(created_by__isnull=True)
+        if user.is_authenticated:
+            condition |= models.Q(created_by=user)
+        return self.filter(condition)
+
     def with_watering_count(self):
         return self.annotate(watering_count=models.Count("waterings"))
 
@@ -19,6 +29,11 @@ class PlantQuerySet(models.QuerySet):
 
 class Plant(models.Model):
     name = models.CharField("Название", max_length=200)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
+        related_name="collection_plants", null=True, blank=True,
+        verbose_name="Пользователь",
+    )
     slug = models.SlugField(
         "Адрес", max_length=200, unique=True, null=True, blank=True,
         help_text="Английский адрес; при отсутствии создаётся автоматически.",
@@ -38,6 +53,9 @@ class Plant(models.Model):
         verbose_name="Редкий полив",
     )
     last_watered = models.DateField("Последний полив")
+    watering_baseline = models.DateField(
+        "Начальная дата полива", null=True, blank=True, editable=False,
+    )
     owner = models.ForeignKey(
         "owners.Owner", on_delete=models.PROTECT, related_name="plants",
         verbose_name="Владелец", null=True, blank=True,

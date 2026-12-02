@@ -16,11 +16,14 @@
 </head>
 <body>
     <header class="container">
-        <img
-            src="{% static 'homepage/img/logo.png' %}"
-            alt="IP Plants"
-            class="plantly-logo"
-        >
+        <div class="header-top">
+            <img
+                src="{% static 'homepage/img/logo.png' %}"
+                alt="IP Plants"
+                class="plantly-logo"
+            >
+            {% include "includes/account.html" %}
+        </div>
         {% include "includes/navigation.html" %}
     </header>
     <main class="container">

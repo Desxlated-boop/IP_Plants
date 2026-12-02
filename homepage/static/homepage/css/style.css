@@ -31,3 +31,62 @@ footer {
     border-top: 1px solid #d5e2d2;
     padding-top: 0.75rem;
 }
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.account-actions form {
+    margin: 0;
+}
+
+.account-link {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: 1px solid #347a43;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.account-link-outline {
+    color: #276439;
+    background: #fff;
+}
+
+.account-link-solid {
+    color: #fff;
+    background: #347a43;
+}
+
+.account-link:hover {
+    color: #fff;
+    background: #276439;
+}
+
+.account-role {
+    color: #276439;
+}
+
+@media (max-width: 480px) {
+    .header-top {
+        align-items: flex-start;
+    }
+
+    .account-actions {
+        justify-content: flex-end;
+        padding-top: 1.5rem;
+    }
+}

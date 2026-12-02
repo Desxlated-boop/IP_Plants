@@ -9,9 +9,11 @@ class WateringLog(models.Model):
     )
     watered_on = models.DateField("Дата полива")
     note = models.TextField("Заметка", blank=True)
+    is_cancelled = models.BooleanField("Отменён", default=False)
 
     class Meta:
         ordering = ["-watered_on", "-pk"]
+        permissions = [("cancel_any_watering", "Может отменять любые поливы")]
         verbose_name = "Полив"
         verbose_name_plural = "Поливы"
 
